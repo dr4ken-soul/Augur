@@ -10,7 +10,11 @@ interface ModelSummary {
   baseline: { accuracy: number; false_positive_rate: number; miss_rate: number };
 }
 
-export function AssessmentRail({ model, event, lastVerified, freshness }: { model: ModelSummary; event?: EvidenceEvent; lastVerified: string | null; freshness: string }) {
+export function AssessmentRail({ model, event, lastVerified, freshness, state = "ready" }: { model?: ModelSummary; event?: EvidenceEvent; lastVerified: string | null; freshness: string; state?: "loading" | "unavailable" | "ready" }) {
+  if (state !== "ready" || !model) {
+    const message = state === "loading" ? "Loading model assessment and measured limits…" : "Data unavailable. Model assessment cannot be shown without verified source data.";
+    return <aside className="main-panel" aria-labelledby="assessment-heading" aria-busy={state === "loading"}><p className="font-data text-xs uppercase tracking-[.14em] text-[var(--ink-muted)]">Assessment rail</p><h2 id="assessment-heading" className="mt-1 font-[family-name:var(--font-heading)] text-xl">Model evidence</h2><p className="mt-5 text-sm text-[var(--ink-muted)]">{message}</p></aside>;
+  }
   return (
     <aside className="main-panel" aria-labelledby="assessment-heading">
       <p className="font-data text-xs uppercase tracking-[.14em] text-[var(--ink-muted)]">Assessment rail</p>

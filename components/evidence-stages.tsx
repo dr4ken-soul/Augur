@@ -4,7 +4,7 @@ import { formatLogit, formatObservedElapsed, formatTimestamp, shortHash } from "
 
 export function HashEvidence({ stage, label }: { stage: StageEvidence; label: string }) {
   const url = transactionExplorer(stage.chainId, stage.txHash);
-  return <div><div className="font-data text-xs text-[var(--ink-muted)]">{label}</div><div className="mt-1 break-all font-data text-sm">{url ? <a className="text-[var(--cyan)]" href={url} target="_blank" rel="noreferrer">{shortHash(stage.txHash)} ↗</a> : shortHash(stage.txHash)}</div><div className="mt-1 text-xs text-[var(--ink-muted)]">{stage.blockTimestamp ? `Chain timestamp ${formatTimestamp(stage.blockTimestamp)}` : "Chain timestamp unavailable"}</div></div>;
+  return <div><div className="font-data text-xs text-[var(--ink-muted)]">{label}</div><div className="mt-1 break-all font-data text-sm">{url ? <a className="inline-flex min-h-11 items-center text-[var(--cyan)]" href={url} target="_blank" rel="noreferrer">{shortHash(stage.txHash)} ↗</a> : shortHash(stage.txHash)}</div><div className="mt-1 text-xs text-[var(--ink-muted)]">{stage.blockTimestamp ? `Chain timestamp ${formatTimestamp(stage.blockTimestamp)}` : "Chain timestamp unavailable"}</div></div>;
 }
 
 export function StageSummary({ event }: { event: EvidenceEvent }) {

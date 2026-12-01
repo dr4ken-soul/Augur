@@ -3,7 +3,11 @@ import type { EvidenceEvent } from "@/lib/evidence/types";
 import { formatLogit, formatTimestamp, shortHash } from "@/lib/format";
 import { StatusLabel } from "./status-label";
 
-export function RecentEvidence({ events }: { events: EvidenceEvent[] }) {
+export function RecentEvidence({ events, state = "ready" }: { events: EvidenceEvent[]; state?: "loading" | "unavailable" | "ready" }) {
+  if (state !== "ready") {
+    const message = state === "loading" ? "Loading indexed requests and destination evidence…" : "Data unavailable. Recent evidence cannot be shown until the source responds.";
+    return <section className="main-panel" aria-busy={state === "loading"}><h2 className="font-[family-name:var(--font-heading)] text-xl">Recent evidence</h2><p className="mt-3 text-sm text-[var(--ink-muted)]">{message}</p></section>;
+  }
   if (!events.length) return <section className="main-panel"><h2 className="font-[family-name:var(--font-heading)] text-xl">Recent evidence</h2><p className="mt-3 text-sm text-[var(--ink-muted)]">No observations available. Indexed requests and destination confirmations will appear here without fabricated entries.</p><Link className="button-secondary mt-4" href="/activity">Open Activity</Link></section>;
   const [spotlight, ...trail] = events;
   return (

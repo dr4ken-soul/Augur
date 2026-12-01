@@ -27,9 +27,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           <div className="isolate min-h-screen bg-[var(--bg-deep)] text-[var(--ink)]">
             <ScrollMotion />
             <SiteNav />
+            <PersistentStatus />
             <main id="main-content" className="relative z-10 pb-24 pt-24">{children}</main>
             <SiteFooter />
-            <PersistentStatus />
           </div>
         </Providers>
       </body>

@@ -56,7 +56,7 @@ export function SiteNav() {
             {links.map((link) => <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined} className="flex min-h-11 items-center rounded-full px-3 text-sm text-[var(--ink-soft)] aria-[current=page]:bg-[var(--raised)] aria-[current=page]:text-[var(--cyan)]">{link.label}</Link>)}
           </nav>
           <div className="hidden md:block"><WalletButton /></div>
-          <button ref={trigger} className="button-secondary md:hidden" aria-expanded={open} aria-controls="mobile-navigation" aria-label="Open navigation" onClick={() => setOpen(true)}><MaterialIcon name="menu" />Menu</button>
+          <button ref={trigger} className="button-secondary md:hidden" aria-expanded={open} aria-controls="mobile-navigation" aria-label="Open navigation menu" onClick={() => setOpen(true)}><MaterialIcon name="menu" />Menu</button>
         </div>
       </header>
       {open ? (

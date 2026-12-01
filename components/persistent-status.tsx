@@ -13,5 +13,5 @@ export function PersistentStatus() {
       .catch(() => setStatus("unavailable"));
     return () => controller.abort();
   }, []);
-  return <div className="pointer-events-none fixed bottom-3 right-3 z-40"><StatusLabel status={status} /></div>;
+  return <div className="persistent-status"><StatusLabel status={status} /></div>;
 }

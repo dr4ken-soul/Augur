@@ -50,6 +50,7 @@ export function OverviewConsole() {
     return () => { clearTimeout(timeout); clearInterval(interval); };
   }, [load]);
   const status = loading && !data ? "loading" : data?.status ?? "unavailable";
+  const viewState = loading && !data ? "loading" : data ? "ready" : "unavailable";
   return (
     <>
       <section className="signal-stage relative isolate -mt-24 min-h-[30rem] overflow-hidden md:min-h-[36rem]">
@@ -68,9 +69,9 @@ export function OverviewConsole() {
         {data?.diagnostics.length ? <div className="context-notice mb-5"><strong>Live integration status</strong><ul className="list-disc pl-5">{data.diagnostics.slice(0, 4).map((diagnostic) => <li key={diagnostic}>{diagnostic}</li>)}</ul><p className="mt-2">{data.liveProof}</p></div> : null}
         <section data-reveal aria-labelledby="instrument-heading">
           <div className="mb-5"><p className="font-data text-xs uppercase tracking-[.14em] text-[var(--ink-muted)]">Luminous instrument / source-labelled</p><h2 id="instrument-heading" className="mt-1 font-[family-name:var(--font-heading)] text-xl md:text-2xl">Price and evidence, on one time axis</h2></div>
-          {data ? <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(18rem,1fr)]"><div className="main-panel min-w-0"><PriceChart observations={data.observations} events={data.recentEvents} onRetry={() => void load()} /></div><AssessmentRail model={data.model} event={data.recentEvents[0]} lastVerified={data.lastVerified} freshness={data.freshness} /></div> : <div className="main-panel min-h-[22rem] animate-pulse" aria-label="Loading observed data" />}
+          {data ? <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(18rem,1fr)]"><div className="main-panel min-w-0"><PriceChart observations={data.observations} events={data.recentEvents} onRetry={() => void load()} /></div><AssessmentRail model={data?.model} event={data?.recentEvents[0]} lastVerified={data?.lastVerified ?? null} freshness={data?.freshness ?? "unavailable"} state={viewState} /></div> : <div className="main-panel min-h-[22rem]" aria-label="Loading observed data"><h3 className="font-[family-name:var(--font-heading)] text-xl">Loading observations</h3><p className="mt-3 text-sm text-[var(--ink-muted)]">The source-labelled chart, evidence lane and accessible price table remain unavailable until the source responds.</p></div>}
         </section>
-        <div data-reveal className="mt-12 md:mt-16">{data ? <RecentEvidence events={data.recentEvents} /> : null}</div>
+        <div data-reveal className="mt-12 md:mt-16">{<RecentEvidence events={data?.recentEvents ?? []} state={viewState} />}</div>
       </div>
     </>
   );
