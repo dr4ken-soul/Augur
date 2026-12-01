@@ -1,0 +1,305 @@
+{
+  "model_version": "ethusdt-hourly-ff6-v1",
+  "architecture": "8 inputs, 6 ReLU hidden units, 1 logit output",
+  "fixed_point_scale": 1000000,
+  "feature_names": [
+    "return_1_pct",
+    "return_4_pct",
+    "return_12_pct",
+    "volatility_12_pct",
+    "deviation_12_pct",
+    "range_12_pct",
+    "drawdown_24_pct",
+    "update_gap_days"
+  ],
+  "feature_limit": 20,
+  "weights_input": [
+    [
+      -12139,
+      120201,
+      163842,
+      13695,
+      -235332,
+      112173,
+      89022,
+      -784722485
+    ],
+    [
+      47400,
+      -6195,
+      -57514,
+      1258247,
+      -19038,
+      14969,
+      175252,
+      -29170756
+    ],
+    [
+      264379,
+      -1742,
+      -27171,
+      -877393,
+      201178,
+      128496,
+      103946,
+      -24697667
+    ],
+    [
+      164038,
+      56234,
+      -145972,
+      -327464,
+      -196413,
+      -102450,
+      -85382,
+      -52977930
+    ],
+    [
+      -91868,
+      -251935,
+      -153177,
+      248114,
+      -242728,
+      -60407,
+      13664,
+      -570910048
+    ],
+    [
+      289404,
+      -150204,
+      -83290,
+      -214352,
+      -371174,
+      -244932,
+      31838,
+      -7624009
+    ]
+  ],
+  "bias_hidden": [
+    32933313,
+    -354818,
+    1500402,
+    2956983,
+    23869337,
+    1916153
+  ],
+  "weights_output": [
+    -780336,
+    318083,
+    1915349,
+    -1248536,
+    806684,
+    -1610506
+  ],
+  "bias_output": -420937,
+  "recommended_threshold": -420937,
+  "normalization_mean_during_training": [
+    -0.44742763484814047,
+    -0.23209730550853935,
+    0.07218340909583196,
+    1.5147440188327796,
+    -0.16396438033733376,
+    6.734470058604502,
+    -3.6641818775048005,
+    0.04170630390665204
+  ],
+  "normalization_std_during_training": [
+    6.178139712027553,
+    6.410286854006938,
+    6.986265010690892,
+    1.1835304903770392,
+    5.937365348081684,
+    5.223180906584173,
+    5.199116481904475,
+    0.002071826059383867
+  ],
+  "validation": {
+    "samples": 3504,
+    "normal_samples": 1752,
+    "suspicious_samples": 1752,
+    "true_positives": 1752,
+    "false_positives": 170,
+    "true_negatives": 1582,
+    "false_negatives": 0,
+    "false_positive_rate": 0.09703196347031963,
+    "miss_rate": 0.0,
+    "accuracy": 0.9514840182648402,
+    "threshold": -0.420937
+  },
+  "test": {
+    "samples": 3504,
+    "normal_samples": 1752,
+    "suspicious_samples": 1752,
+    "true_positives": 1751,
+    "false_positives": 238,
+    "true_negatives": 1514,
+    "false_negatives": 1,
+    "false_positive_rate": 0.1358447488584475,
+    "miss_rate": 0.0005707762557077625,
+    "accuracy": 0.9317922374429224,
+    "threshold": -0.420937
+  },
+  "baseline": {
+    "feature": "absolute return_1_pct",
+    "validation": {
+      "samples": 3504,
+      "normal_samples": 1752,
+      "suspicious_samples": 1752,
+      "true_positives": 1742,
+      "false_positives": 7,
+      "true_negatives": 1745,
+      "false_negatives": 10,
+      "false_positive_rate": 0.003995433789954338,
+      "miss_rate": 0.005707762557077625,
+      "accuracy": 0.995148401826484,
+      "threshold": 2.816220454646623
+    },
+    "test": {
+      "samples": 3504,
+      "normal_samples": 1752,
+      "suspicious_samples": 1752,
+      "true_positives": 1752,
+      "false_positives": 15,
+      "true_negatives": 1737,
+      "false_negatives": 0,
+      "false_positive_rate": 0.008561643835616438,
+      "miss_rate": 0.0,
+      "accuracy": 0.9957191780821918,
+      "threshold": 2.816220454646623
+    }
+  },
+  "provenance": {
+    "dataset_repository": "https://github.com/Speirsy11/crypto-dataset",
+    "dataset_commit": "42175e642e1e3c448a065bdcbae2127f90a75ea3",
+    "dataset_license": "CC0-1.0",
+    "upstream_source": "Binance public 1-minute market data aggregated to hourly by the dataset publisher",
+    "coverage": "ETHUSDT hourly candles, complete UTC months 2020-01 through 2025-12",
+    "combined_sha256": "766cb2350c22086f32b5950bd50346b3aa64843ddee59de7fcf4c66d7873b543",
+    "files": 72,
+    "normal_windows": 52552,
+    "split": "chronological 60/20/20; every sixth normal window used for evaluation/training balance",
+    "train_scenarios": [
+      "sudden_spike",
+      "flash_crash",
+      "slow_drift"
+    ],
+    "validation_scenarios": [
+      "stale_jump"
+    ],
+    "test_scenarios": [
+      "whipsaw",
+      "noisy_depeg"
+    ],
+    "real_incident_results": {
+      "status": "unavailable",
+      "reason": "No substantiated labelled real-incident dataset was used."
+    },
+    "limitations": "Controlled scenarios are not real oracle incidents. Exchange candles are not Chainlink event cadence. Metrics do not establish live prevention effectiveness."
+  },
+  "parity_vectors": [
+    {
+      "features": [
+        -81741,
+        -112737,
+        165024,
+        223554,
+        -139088,
+        507695,
+        -394975,
+        41667
+      ],
+      "expected_logit": -3202216
+    },
+    {
+      "features": [
+        -176928,
+        221570,
+        180212,
+        173966,
+        77722,
+        439908,
+        -177305,
+        41667
+      ],
+      "expected_logit": -2923198
+    },
+    {
+      "features": [
+        617851,
+        466656,
+        782478,
+        223040,
+        558123,
+        826011,
+        0,
+        41667
+      ],
+      "expected_logit": -2025454
+    },
+    {
+      "features": [
+        -84008,
+        -248284,
+        2031669,
+        579413,
+        919851,
+        2509217,
+        -411286,
+        41667
+      ],
+      "expected_logit": -761176
+    },
+    {
+      "features": [
+        -25853,
+        1107731,
+        3177389,
+        625142,
+        1001199,
+        2044667,
+        -68428,
+        41667
+      ],
+      "expected_logit": -811088
+    },
+    {
+      "features": [
+        -203844,
+        -431632,
+        820413,
+        406442,
+        -418215,
+        1323607,
+        -924868,
+        41667
+      ],
+      "expected_logit": -3186976
+    },
+    {
+      "features": [
+        -956684,
+        -1507947,
+        -2676705,
+        282332,
+        -1632826,
+        2486855,
+        -2743301,
+        41667
+      ],
+      "expected_logit": -3452711
+    },
+    {
+      "features": [
+        508901,
+        25005,
+        -1539671,
+        341117,
+        -279121,
+        1832719,
+        -2450299,
+        41667
+      ],
+      "expected_logit": -3199347
+    }
+  ]
+}

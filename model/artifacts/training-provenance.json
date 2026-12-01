@@ -1,0 +1,28 @@
+{
+  "dataset_repository": "https://github.com/Speirsy11/crypto-dataset",
+  "dataset_commit": "42175e642e1e3c448a065bdcbae2127f90a75ea3",
+  "dataset_license": "CC0-1.0",
+  "upstream_source": "Binance public 1-minute market data aggregated to hourly by the dataset publisher",
+  "coverage": "ETHUSDT hourly candles, complete UTC months 2020-01 through 2025-12",
+  "combined_sha256": "766cb2350c22086f32b5950bd50346b3aa64843ddee59de7fcf4c66d7873b543",
+  "files": 72,
+  "normal_windows": 52552,
+  "split": "chronological 60/20/20; every sixth normal window used for evaluation/training balance",
+  "train_scenarios": [
+    "sudden_spike",
+    "flash_crash",
+    "slow_drift"
+  ],
+  "validation_scenarios": [
+    "stale_jump"
+  ],
+  "test_scenarios": [
+    "whipsaw",
+    "noisy_depeg"
+  ],
+  "real_incident_results": {
+    "status": "unavailable",
+    "reason": "No substantiated labelled real-incident dataset was used."
+  },
+  "limitations": "Controlled scenarios are not real oracle incidents. Exchange candles are not Chainlink event cadence. Metrics do not establish live prevention effectiveness."
+}

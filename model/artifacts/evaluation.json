@@ -1,0 +1,62 @@
+{
+  "validation": {
+    "samples": 3504,
+    "normal_samples": 1752,
+    "suspicious_samples": 1752,
+    "true_positives": 1752,
+    "false_positives": 170,
+    "true_negatives": 1582,
+    "false_negatives": 0,
+    "false_positive_rate": 0.09703196347031963,
+    "miss_rate": 0.0,
+    "accuracy": 0.9514840182648402,
+    "threshold": -0.420937
+  },
+  "test": {
+    "samples": 3504,
+    "normal_samples": 1752,
+    "suspicious_samples": 1752,
+    "true_positives": 1751,
+    "false_positives": 238,
+    "true_negatives": 1514,
+    "false_negatives": 1,
+    "false_positive_rate": 0.1358447488584475,
+    "miss_rate": 0.0005707762557077625,
+    "accuracy": 0.9317922374429224,
+    "threshold": -0.420937
+  },
+  "baseline": {
+    "feature": "absolute return_1_pct",
+    "validation": {
+      "samples": 3504,
+      "normal_samples": 1752,
+      "suspicious_samples": 1752,
+      "true_positives": 1742,
+      "false_positives": 7,
+      "true_negatives": 1745,
+      "false_negatives": 10,
+      "false_positive_rate": 0.003995433789954338,
+      "miss_rate": 0.005707762557077625,
+      "accuracy": 0.995148401826484,
+      "threshold": 2.816220454646623
+    },
+    "test": {
+      "samples": 3504,
+      "normal_samples": 1752,
+      "suspicious_samples": 1752,
+      "true_positives": 1752,
+      "false_positives": 15,
+      "true_negatives": 1737,
+      "false_negatives": 0,
+      "false_positive_rate": 0.008561643835616438,
+      "miss_rate": 0.0,
+      "accuracy": 0.9957191780821918,
+      "threshold": 2.816220454646623
+    }
+  },
+  "real_incident_results": {
+    "status": "unavailable",
+    "reason": "No substantiated labelled real-incident dataset was used."
+  },
+  "limitations": "Controlled scenarios are not real oracle incidents. Exchange candles are not Chainlink event cadence. Metrics do not establish live prevention effectiveness."
+}
