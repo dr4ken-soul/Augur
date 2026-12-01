@@ -1,0 +1,27 @@
+# Deployment only needs the Next.js application and generated model metadata.
+.git
+.gitmodules
+.vercel
+.env
+.env.*
+!.env.example
+node_modules
+.next
+.tooling
+.venv
+contracts
+model/data
+model/tests
+model/__pycache__
+e2e
+tests
+test-results
+playwright-report
+coverage
+.augur-data
+.augur-data-test-*
+design-references
+scripts
+*.log
+*.pyc
+*.tsbuildinfo
