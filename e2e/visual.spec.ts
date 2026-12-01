@@ -1,13 +1,17 @@
 import { expect, test } from "@playwright/test";
 
-test("capture desktop overview and mobile integration without overflow", async ({ page }, testInfo) => {
-  await page.goto("/");
-  await expect(page.getByText("Price and evidence, on one time axis")).toBeVisible();
-  await page.screenshot({ path: testInfo.outputPath("overview-desktop.png"), fullPage: true });
+test("capture every console composition at desktop and mobile widths", async ({ page }, testInfo) => {
+  for (const [name, route] of [["home", "/"], ["activity", "/activity"], ["trace", `/activity/0x${"11".repeat(32)}`], ["simulation", "/simulation"], ["integrate", "/integrate"]] as const) {
+    await page.goto(route);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await page.screenshot({ path: testInfo.outputPath(`${name}-desktop.png`), fullPage: true });
+  }
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/integrate");
-  await expect(page.getByRole("heading", { name: "Integrate", exact: true })).toBeVisible();
-  await page.screenshot({ path: testInfo.outputPath("integrate-mobile.png"), fullPage: true });
+  for (const [name, route] of [["home", "/"], ["activity", "/activity"], ["simulation", "/simulation"], ["integrate", "/integrate"]] as const) {
+    await page.goto(route);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await page.screenshot({ path: testInfo.outputPath(`${name}-mobile.png`), fullPage: true });
+  }
 });
 
 test("normal motion links hero and footer scenes to real scroll progress", async ({ page }) => {
