@@ -6,6 +6,7 @@ import { Providers } from "./providers";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { PersistentStatus } from "@/components/persistent-status";
+import { ScrollMotion } from "@/components/scroll-motion";
 
 export const metadata: Metadata = {
   title: { default: "Augur | Signal Console", template: "%s | Augur" },
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <a className="skip-link" href="#main-content">Skip to content</a>
         <Providers>
           <div className="isolate min-h-screen bg-[var(--bg-deep)] text-[var(--ink)]">
+            <ScrollMotion />
             <SiteNav />
             <main id="main-content" className="relative z-10 pb-24 pt-24">{children}</main>
             <SiteFooter />

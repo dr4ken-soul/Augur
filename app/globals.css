@@ -69,6 +69,22 @@ a:hover { color: var(--cyan); }
 .colophon { position: relative; z-index: 10; margin-top: -5rem; padding-bottom: 2rem; }
 .colophon-links { display: grid; gap: 2rem; border-top: 1px solid var(--line); padding-top: 1.5rem; background: linear-gradient(90deg, rgba(7,9,11,.96), rgba(7,9,11,.75)); }
 .colophon-links a { display: inline-flex; min-height: 44px; align-items: center; font-size: 14px; color: var(--ink-soft); }
+.hero-ribbons {
+  opacity: calc(1 - var(--scroll-progress, 0) * .58);
+  transform: translateY(calc(var(--scroll-progress, 0) * -64px)) scale(calc(1 + var(--scroll-progress, 0) * .08));
+  transform-origin: 50% 45%;
+  will-change: transform, opacity;
+}
+.hero-content {
+  opacity: calc(1 - var(--scroll-progress, 0) * .46);
+  transform: translateY(calc(var(--scroll-progress, 0) * -24px));
+  will-change: transform, opacity;
+}
+.footer-scene img {
+  transform: translateY(calc((var(--footer-progress, 0) - .5) * -28px)) scale(calc(1.04 + var(--footer-progress, 0) * .07));
+  transform-origin: 50% 59%;
+  will-change: transform;
+}
 .chart-grid { stroke: var(--line); stroke-width: 1; }
 .chart-line { fill: none; stroke: var(--cyan); stroke-width: 2.2; filter: drop-shadow(0 0 5px rgba(115,220,230,.35)); }
 .chart-point { fill: var(--bg-base); stroke: var(--cyan); stroke-width: 2; }
@@ -99,4 +115,5 @@ th { color: var(--ink-muted); font: 12px/1.4 var(--font-data); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .ribbon-path, .ribbon-highlight { animation: none !important; }
+  .hero-ribbons, .hero-content, .footer-scene img { transform: none !important; opacity: 1 !important; }
 }

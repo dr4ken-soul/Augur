@@ -20,7 +20,6 @@ playwright-report
 coverage
 .augur-data
 .augur-data-test-*
-design-references
 scripts
 *.log
 *.pyc
