@@ -85,7 +85,7 @@ npm run reconcile
 npm run observer
 ```
 
-Start `npm run observer` before the origin transaction when full-loop monotonic timing is required. Cron reconciliation deliberately leaves observer elapsed time unavailable. Vercel cron is configured for `/api/cron/reconcile`, but persistent Redis and `CRON_SECRET` are required.
+Start `npm run observer` before the origin transaction when full-loop monotonic timing is required. Cron reconciliation deliberately leaves observer elapsed time unavailable. Vercel cron is configured for `/api/cron/reconcile`, but persistent Redis and `CRON_SECRET` are required. Hobby deployments use one daily cron run; use the long-running observer for near-real-time indexing.
 
 ## Live deployment
 
