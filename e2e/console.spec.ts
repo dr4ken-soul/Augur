@@ -6,6 +6,8 @@ test("overview, activity, simulation and integration routes render real states",
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Pause confirmed" })).toBeVisible();
   await expect(page.getByText("Price and evidence, on one time axis")).toBeVisible();
+  await expect(page.getByText("Model evidence")).toBeVisible();
+  await expect(page.getByText("Measured limits")).toBeVisible();
   await expect(page.getByText("Accessible price table")).toBeVisible();
   await page.getByText("Accessible price table").click();
   await expect(page.getByRole("cell", { name: "2,000", exact: true })).toBeVisible();
