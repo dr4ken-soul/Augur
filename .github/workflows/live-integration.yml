@@ -53,6 +53,9 @@ jobs:
       CALLBACK_TTL_SECONDS: ${{ inputs.callback_ttl_seconds }}
       FUNDING_WEI: ${{ inputs.funding_wei }}
       ALLOW_MISSING_SEQUENCER: ${{ inputs.allow_missing_sequencer }}
+      ORIGIN_RPC_URL: ${{ vars.ORIGIN_RPC_URL || 'https://base-sepolia-rpc.publicnode.com' }}
+      DESTINATION_RPC_URL: ${{ vars.DESTINATION_RPC_URL || 'https://base-sepolia-rpc.publicnode.com' }}
+      REACTIVE_RPC_URL: ${{ vars.REACTIVE_RPC_URL || 'https://lasna-rpc.rnk.dev/' }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
