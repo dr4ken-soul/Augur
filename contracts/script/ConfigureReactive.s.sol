@@ -19,7 +19,7 @@ contract ConfigureReactive is Script {
         uint64 ttl = uint64(vm.envUint("CALLBACK_TTL_SECONDS"));
         int256 threshold = ModelMetadata(model).RECOMMENDED_THRESHOLD();
         vm.startBroadcast(key);
-        AugurReactiveMonitor(monitorAddress).configureProtocol(
+        AugurReactiveMonitor(payable(monitorAddress)).configureProtocol(
             protocolId,
             model,
             threshold,

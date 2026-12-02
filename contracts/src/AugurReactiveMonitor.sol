@@ -231,7 +231,7 @@ contract AugurReactiveMonitor is AbstractReactive, AccessControl {
             return;
         }
         int64[8] memory features = _features(protocolId);
-        int256 logit;
+        int256 logit = 0;
         try IAugurModel(config.model).infer(features) returns (int256 result) {
             logit = result;
         } catch {
@@ -296,8 +296,8 @@ contract AugurReactiveMonitor is AbstractReactive, AccessControl {
         features[1] = _clip(_returnPct(newest.price, _point(protocolId, 4).price));
         features[2] = _clip(_returnPct(newest.price, _point(protocolId, 12).price));
         int256[12] memory returns_;
-        int256 sum;
-        int256 priceSum;
+        int256 sum = 0;
+        int256 priceSum = 0;
         int256 maximum = newest.price;
         int256 minimum = newest.price;
         int256 dayMaximum = newest.price;
@@ -315,7 +315,7 @@ contract AugurReactiveMonitor is AbstractReactive, AccessControl {
             if (price > dayMaximum) dayMaximum = price;
         }
         int256 mean = sum / 12;
-        int256 variance;
+        int256 variance = 0;
         for (uint256 index = 0; index < 12; ++index) {
             variance += _mul(returns_[index] - mean, returns_[index] - mean);
         }

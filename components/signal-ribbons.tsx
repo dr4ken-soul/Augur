@@ -17,8 +17,8 @@ export function SignalRibbons({ quiet = false }: { quiet?: boolean }) {
   return (
     <svg ref={ref} className="pointer-events-none absolute inset-0 z-0 h-full w-full" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
-        <linearGradient id={quiet ? "quiet-cyan" : "cyan-stroke"} x1="0" x2="1"><stop stopColor="#173D4A" stopOpacity="0"/><stop offset=".48" stopColor="#73DCE6" stopOpacity={quiet ? .25 : .65}/><stop offset="1" stopColor="#73DCE6" stopOpacity="0"/></linearGradient>
-        <linearGradient id={quiet ? "quiet-amber" : "amber-stroke"} x1="0" x2="1"><stop stopColor="#F2C46D" stopOpacity="0"/><stop offset=".52" stopColor="#F2C46D" stopOpacity={quiet ? .16 : .42}/><stop offset="1" stopColor="#F2C46D" stopOpacity="0"/></linearGradient>
+        <linearGradient id={quiet ? "quiet-cyan" : "cyan-stroke"} x1="0" x2="1"><stop stopColor="#173D4A" stopOpacity="0"/><stop offset=".48" stopColor="#73DCE6" stopOpacity={quiet ? .3 : .9}/><stop offset="1" stopColor="#73DCE6" stopOpacity="0"/></linearGradient>
+        <linearGradient id={quiet ? "quiet-amber" : "amber-stroke"} x1="0" x2="1"><stop stopColor="#F2C46D" stopOpacity="0"/><stop offset=".52" stopColor="#F2C46D" stopOpacity={quiet ? .2 : .62}/><stop offset="1" stopColor="#F2C46D" stopOpacity="0"/></linearGradient>
         <radialGradient id="stage-shade"><stop stopColor="#07090B" stopOpacity=".92"/><stop offset=".75" stopColor="#07090B" stopOpacity=".35"/><stop offset="1" stopColor="#07090B" stopOpacity="0"/></radialGradient>
       </defs>
       <path className="ribbon-path slow" stroke={`url(#${quiet ? "quiet-cyan" : "cyan-stroke"})`} d="M-80 500 C220 570 250 170 520 220 S900 530 1530 90" />

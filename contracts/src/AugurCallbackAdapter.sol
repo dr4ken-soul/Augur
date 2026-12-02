@@ -45,7 +45,13 @@ contract AugurCallbackAdapter is AbstractCallback {
             return;
         }
         consumed[requestId] = true;
-        vault.pauseFromAdapter(protocolId, requestId, episode, expiry, reason == 1);
+        bool changed = vault.pauseFromAdapter(protocolId, requestId, episode, expiry, reason == 1);
+        if (!changed) {
+            emit CallbackIgnored(requestId, "destination already paused");
+            return;
+        }
+        // The destination is a trusted contract and reverts atomically on failure.
+        // forge-lint: disable-next-line(reentrancy-events)
         emit CallbackAccepted(protocolId, requestId, episode, logit, reason);
     }
 

@@ -16,9 +16,9 @@ contract DeployCallback is Script {
         AugurCallbackAdapter callback = new AugurCallbackAdapter(
             IPayable(payable(proxy)),
             monitor,
-            AugurVault(vaultAddress)
+            AugurVault(payable(vaultAddress))
         );
-        AugurVault(vaultAddress).grantRole(keccak256("ADAPTER_ROLE"), address(callback));
+        AugurVault(payable(vaultAddress)).grantRole(keccak256("ADAPTER_ROLE"), address(callback));
         vm.stopBroadcast();
         string memory json = "deployment";
         vm.serializeAddress(json, "callbackAdapter", address(callback));

@@ -53,20 +53,41 @@ a:hover { color: var(--cyan); }
 .skip-link { position: fixed; left: 1rem; top: -10rem; z-index: 100; background: var(--cyan); color: var(--bg-deep); padding: .75rem 1rem; border-radius: 10px; }
 .skip-link:focus { top: 1rem; }
 
-.ribbon-path { fill: none; stroke-linecap: round; stroke-width: 1.2; stroke-dasharray: 5 12; animation: ribbon-drift 22s linear infinite; }
+/* Hide the native scrollbar chrome while keeping scroll behaviour intact on every route. */
+html { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { width: 0; height: 0; display: none; }
+body { scrollbar-width: none; -ms-overflow-style: none; }
+
+/* The menu trigger is mobile only. Plain css is unlayered, so it wins over the tailwind md: utilities. */
+.site-menu-button { display: inline-flex; }
+@media (min-width: 768px) { .site-menu-button { display: none !important; } }
+
+/* Mobile navigation sheet: a real drawer on small screens, a right rail on desktop. */
+.mobile-navigation-sheet {
+  position: fixed; z-index: 71; background: var(--panel); border: 1px solid var(--line-strong);
+  overflow-y: auto; left: 0; right: 0; bottom: 0; max-height: 85dvh; border-radius: 20px 20px 0 0;
+}
+@media (min-width: 768px) { .mobile-navigation-sheet { inset-inline: auto 0; top: 0; bottom: 0; width: min(22rem, 100vw); max-height: none; border-radius: 0; } }
+
+.ribbon-path { fill: none; stroke-linecap: round; stroke-width: 1.55; stroke-dasharray: 5 12; animation: ribbon-drift 22s linear infinite; filter: drop-shadow(0 0 4px rgba(115,220,230,.28)); }
 .ribbon-path.slow { animation-duration: 26s; animation-direction: reverse; }
 .ribbon-path.fast { animation-duration: 17s; }
-.ribbon-highlight { fill: none; stroke-linecap: round; stroke-width: 2.4; stroke-dasharray: 80 900; animation: ribbon-highlight 8s var(--motion-ease) infinite; filter: drop-shadow(0 0 8px rgba(115,220,230,.6)); }
+.ribbon-highlight { fill: none; stroke-linecap: round; stroke-width: 3; stroke-dasharray: 80 900; animation: ribbon-highlight 8s var(--motion-ease) infinite; filter: drop-shadow(0 0 12px rgba(115,220,230,.85)); }
 .ribbon-cross { animation-duration: 7s; filter: drop-shadow(0 0 10px rgba(242,196,109,.45)); }
 .ribbons-paused * { animation-play-state: paused !important; }
 @keyframes ribbon-drift { to { stroke-dashoffset: -340; } }
 @keyframes ribbon-highlight { 0% { stroke-dashoffset: 980; opacity: 0; } 15% { opacity: .85; } 75% { opacity: .5; } 100% { stroke-dashoffset: 0; opacity: 0; } }
 .scene-enter { animation: scene-enter .65s var(--motion-ease) both; }
 @keyframes scene-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-.footer-scene { position: relative; isolation: isolate; min-height: 22rem; overflow: hidden; background: var(--bg-deep); }
-.footer-scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 59%; opacity: .8; }
-.footer-scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--bg-deep), transparent 22%, rgba(7,9,11,.15) 55%, var(--bg-deep) 100%); }
-.colophon { position: relative; z-index: 10; margin-top: -5rem; padding-bottom: 2rem; }
+/* Footer: coded ribbons live in their own band above the static art field, so the two never overlap. */
+.footer-ribbon-zone { position: relative; isolation: isolate; height: 7rem; overflow: hidden; background: var(--bg-deep); }
+.footer-ribbon-zone svg { position: absolute; inset: 0; z-index: 0; height: 100%; width: 100%; }
+.footer-ribbon-zone::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--bg-deep) 0%, rgba(7,9,11,.55) 45%, var(--bg-deep) 100%); }
+.footer-art-field { position: relative; isolation: isolate; }
+.footer-art-field .footer-scene { position: relative; isolation: isolate; min-height: 22rem; overflow: hidden; background: var(--bg-deep); }
+.footer-art-field .footer-scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 59%; opacity: .8; }
+.footer-art-field .footer-scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--bg-deep), transparent 22%, rgba(7,9,11,.15) 55%, var(--bg-deep) 100%); }
+.footer-art-field .colophon { position: relative; z-index: 10; margin-top: -5rem; padding-bottom: 2rem; }
 .colophon-links { display: grid; gap: 2rem; border-top: 1px solid var(--line); padding-top: 1.5rem; background: linear-gradient(90deg, rgba(7,9,11,.96), rgba(7,9,11,.75)); }
 .colophon-links a { display: inline-flex; min-height: 44px; align-items: center; font-size: 14px; color: var(--ink-soft); }
 .hero-ribbons {
@@ -80,7 +101,7 @@ a:hover { color: var(--cyan); }
   transform: translateY(calc(var(--scroll-progress, 0) * -24px));
   will-change: transform, opacity;
 }
-.footer-scene img {
+.footer-art-field .footer-scene img {
   transform: translateY(calc((var(--footer-progress, 0) - .5) * -28px)) scale(calc(1.04 + var(--footer-progress, 0) * .07));
   transform-origin: 50% 59%;
   will-change: transform;
@@ -102,7 +123,8 @@ th { color: var(--ink-muted); font: 12px/1.4 var(--font-data); }
 @media (min-width: 768px) {
   .shell { width: min(100% - 3rem, 1280px); }
   .main-panel { padding: 1.5rem; }
-  .footer-scene { min-height: 28rem; }
+  .footer-art-field .footer-scene { min-height: 28rem; }
+  .footer-ribbon-zone { height: 9rem; }
   .colophon-links { grid-template-columns: 2fr 1fr 1fr; }
 }
 @media (max-width: 767px) {
@@ -115,5 +137,5 @@ th { color: var(--ink-muted); font: 12px/1.4 var(--font-data); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .ribbon-path, .ribbon-highlight { animation: none !important; }
-  .hero-ribbons, .hero-content, .footer-scene img { transform: none !important; opacity: 1 !important; }
+  .hero-ribbons, .hero-content, .footer-art-field .footer-scene img { transform: none !important; opacity: 1 !important; }
 }

@@ -56,13 +56,13 @@ export function SiteNav() {
             {links.map((link) => <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined} className="flex min-h-11 items-center rounded-full px-3 text-sm text-[var(--ink-soft)] aria-[current=page]:bg-[var(--raised)] aria-[current=page]:text-[var(--cyan)]">{link.label}</Link>)}
           </nav>
           <div className="hidden md:block"><WalletButton /></div>
-          <button ref={trigger} className="button-secondary md:hidden" aria-expanded={open} aria-controls="mobile-navigation" aria-label="Open navigation menu" onClick={() => setOpen(true)}><MaterialIcon name="menu" />Menu</button>
+          <button ref={trigger} className="site-menu-button button-secondary" aria-expanded={open} aria-controls="mobile-navigation" aria-label="Open navigation menu" onClick={() => setOpen(true)}><MaterialIcon name="menu" />Menu</button>
         </div>
       </header>
       {open ? (
         <>
-          <button className="modal-backdrop md:hidden" aria-label="Close navigation backdrop" onClick={() => { setOpen(false); trigger.current?.focus(); }} />
-          <div ref={sheet} id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Navigation" className="modal-panel p-5 md:hidden">
+          <button className="modal-backdrop" aria-label="Close navigation backdrop" onClick={() => { setOpen(false); trigger.current?.focus(); }} />
+          <div ref={sheet} id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Navigation" className="mobile-navigation-sheet p-5">
             <div className="mb-6 flex items-center justify-between"><span className="font-[family-name:var(--font-heading)] tracking-[.18em]">AUGUR</span><button className="button-secondary" onClick={() => { setOpen(false); trigger.current?.focus(); }}><MaterialIcon name="close" />Close</button></div>
             <nav aria-label="Mobile primary" className="flex flex-col gap-2">
               {links.map((link) => <Link key={link.href} href={link.href} onClick={() => setOpen(false)} aria-current={pathname === link.href ? "page" : undefined} className="flex min-h-11 items-center rounded-[10px] px-3 text-lg aria-[current=page]:bg-[var(--raised)] aria-[current=page]:text-[var(--cyan)]">{link.label}</Link>)}

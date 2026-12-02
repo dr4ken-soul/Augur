@@ -47,7 +47,13 @@ if (!failures.length) {
     if (callbackSender.toLowerCase() !== required.reactiveMonitor!.toLowerCase()) failures.push("callback sender does not match reactive monitor");
     if (reactiveProvider.toLowerCase() !== "0x8888888888888888888888888888888888888888") failures.push("reactive system provider mismatch");
     if (callbackProvider.toLowerCase() !== "0x476f44b11f5c942c58f4c8e3d0300e5710743585") failures.push("Base Sepolia callback proxy mismatch");
-    Object.assign(evidence, { feed: { roundId: round[0].toString(), answer: round[1].toString(), updatedAt: round[3].toString(), decimals, aggregator }, modelVersion, callbackSender, reactiveProvider, callbackProvider });
+    const [reactiveDebt, reactiveReserves, callbackDebt, callbackReserves] = await Promise.all([
+      reactive.readContract({ address: reactiveProvider, abi: paymentAbi, functionName: "debt", args: [required.reactiveMonitor!] }),
+      reactive.readContract({ address: reactiveProvider, abi: paymentAbi, functionName: "reserves", args: [required.reactiveMonitor!] }),
+      base.readContract({ address: callbackProvider, abi: paymentAbi, functionName: "debt", args: [required.callbackAdapter!] }),
+      base.readContract({ address: callbackProvider, abi: paymentAbi, functionName: "reserves", args: [required.callbackAdapter!] }),
+    ]);
+    Object.assign(evidence, { feed: { roundId: round[0].toString(), answer: round[1].toString(), updatedAt: round[3].toString(), decimals, aggregator }, modelVersion, callbackSender, reactiveProvider, callbackProvider, funding: { reactiveDebt: reactiveDebt.toString(), reactiveReserves: reactiveReserves.toString(), callbackDebt: callbackDebt.toString(), callbackReserves: callbackReserves.toString() } });
   } catch (error) {
     failures.push(error instanceof Error ? error.message : String(error));
   }

@@ -64,6 +64,59 @@ test("mobile navigation traps and returns focus, and no page-wide overflow appea
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
 });
 
+test("the native scrollbar chrome is hidden on every route while scrolling still works", async ({ page }) => {
+  for (const route of ["/", "/activity", "/simulation", "/integrate"]) {
+    await page.goto(route);
+    const chrome = await page.evaluate(() => {
+      const html = getComputedStyle(document.documentElement);
+      const webkitHidden = getComputedStyle(document.documentElement, "::-webkit-scrollbar").width === "0px";
+      return { scrollbarWidth: html.scrollbarWidth, overflowStyle: html.overflowStyle, webkitHidden };
+    });
+    expect(chrome.scrollbarWidth).toBe("none");
+    expect(chrome.webkitHidden).toBe(true);
+    await page.mouse.wheel(0, 600);
+    await page.waitForTimeout(150);
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+    await page.evaluate(() => window.scrollTo(0, 0));
+  }
+});
+
+test("desktop shows the primary nav and never the mobile menu button", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await expect(page.getByRole("navigation", { name: "Primary" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Open navigation menu" })).toBeHidden();
+  await page.mouse.wheel(0, 400);
+  await page.waitForTimeout(150);
+  expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).not.toBe("hidden");
+});
+
+test("the footer art field and coded ribbon band never overlap", async ({ page }) => {
+  await page.goto("/");
+  const zones = await page.evaluate(() => {
+    const rect = (selector: string) => {
+      const element = document.querySelector(selector);
+      if (!element) return null;
+      const box = element.getBoundingClientRect();
+      return { top: box.top, bottom: box.bottom, height: box.height };
+    };
+    return {
+      band: rect(".footer-ribbon-zone"),
+      ribbons: rect(".footer-ribbon-zone svg"),
+      art: rect(".footer-art-field"),
+      scene: rect(".footer-art-field .footer-scene"),
+      artImage: rect(".footer-art-field .footer-scene img"),
+      colophon: rect(".footer-art-field .colophon"),
+    };
+  });
+  expect(zones.band).not.toBeNull();
+  expect(zones.art).not.toBeNull();
+  expect(zones.band!.bottom).toBeLessThanOrEqual(zones.art!.top + 1);
+  expect(zones.ribbons!.bottom).toBeLessThanOrEqual(zones.scene!.top + 1);
+  expect(zones.artImage!.top).toBeGreaterThanOrEqual(zones.scene!.top - 1);
+  expect(zones.colophon!.top).toBeLessThan(zones.art!.bottom + 1);
+});
+
 test("reduced motion keeps coded ribbons static and controls retain touch size", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");

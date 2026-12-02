@@ -103,9 +103,9 @@ contract AugurVault is AccessControl, ReentrancyGuard {
         uint256 available = balances[protocolId][msg.sender];
         if (available < amount) revert InsufficientBalance(amount, available);
         balances[protocolId][msg.sender] = available - amount;
+        emit Withdrawn(protocolId, msg.sender, amount);
         (bool success,) = msg.sender.call{value: amount}("");
         if (!success) revert TransferFailed();
-        emit Withdrawn(protocolId, msg.sender, amount);
     }
 
     receive() external payable {
