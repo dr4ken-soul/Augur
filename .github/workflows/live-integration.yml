@@ -1,0 +1,103 @@
+name: live integration
+
+on:
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: Verification or live execution phase
+        required: true
+        default: preflight
+        type: choice
+        options: [preflight, deploy, proof]
+      confirm:
+        description: Type DEPLOY for live transactions. Preflight is read-only.
+        required: true
+        default: CHECK
+        type: string
+      max_stale_seconds:
+        required: true
+        default: "3600"
+        type: string
+      max_retries:
+        required: true
+        default: "2"
+        type: string
+      callback_ttl_seconds:
+        required: true
+        default: "3600"
+        type: string
+      funding_wei:
+        description: Native funding per Reactive and callback recipient
+        required: true
+        default: "10000000000000000"
+        type: string
+      allow_missing_sequencer:
+        description: Explicit Base Sepolia missing-sequencer testnet opt-in
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  live-integration:
+    if: github.event.inputs.phase == 'preflight' || github.event.inputs.confirm == 'DEPLOY'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DEPLOYER_PRIVATE_KEY: ${{ secrets.DEPLOYER_PRIVATE_KEY }}
+      STALE_POLICY: "1"
+      MAX_STALE_SECONDS: ${{ inputs.max_stale_seconds }}
+      MAX_RETRIES: ${{ inputs.max_retries }}
+      CALLBACK_TTL_SECONDS: ${{ inputs.callback_ttl_seconds }}
+      FUNDING_WEI: ${{ inputs.funding_wei }}
+      ALLOW_MISSING_SEQUENCER: ${{ inputs.allow_missing_sequencer }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install application and model dependencies
+        run: |
+          npm ci --no-audit --no-fund
+          python -m venv .venv
+          .venv/bin/python -m pip install -r model/requirements.txt
+          npx playwright install chromium
+      - name: Install pinned Foundry and solc
+        run: bash scripts/install-tooling.sh
+      - name: Prepare ignored environment
+        run: |
+          cp .env.example .env
+          chmod 600 .env
+      - name: Run source verification
+        if: github.event.inputs.phase == 'preflight'
+        run: npm run check
+      - name: Verify public network access
+        if: github.event.inputs.phase == 'preflight'
+        run: |
+          .tooling/foundry/cast chain-id --rpc-url "$DESTINATION_RPC_URL"
+          .tooling/foundry/cast chain-id --rpc-url "$REACTIVE_RPC_URL"
+      - name: Deploy and verify funded contracts
+        if: github.event.inputs.phase == 'deploy'
+        run: python scripts/live_deploy.py --phase deploy
+      - name: Run full origin to destination and recovery proof
+        if: github.event.inputs.phase == 'proof'
+        run: python scripts/live_deploy.py --phase proof
+      - name: Upload live evidence without credentials
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: augur-${{ inputs.phase }}-${{ github.run_id }}
+          path: |
+            deployments/**
+            .augur-data/**
+          if-no-files-found: ignore
+          retention-days: 14
