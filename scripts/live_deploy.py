@@ -59,7 +59,14 @@ def set_env(**updates):
 
 def rpc(url, method, params=None):
     payload = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params or []}).encode()
-    request = urllib.request.Request(url, data=payload, headers={"content-type": "application/json"})
+    request = urllib.request.Request(
+        url,
+        data=payload,
+        headers={
+            "content-type": "application/json",
+            "user-agent": "augur-live-integration/1.0",
+        },
+    )
     with urllib.request.urlopen(request, timeout=60) as response:
         result = json.load(response)
     if "error" in result:
