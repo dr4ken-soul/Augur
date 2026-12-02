@@ -92,8 +92,9 @@ def run(command, env=None, log_name=None):
 
 
 def forge(script, rpc_url, log_name):
+    contract = script.removesuffix(".s.sol")
     return run([
-        str(ROOT / ".tooling/foundry/forge"), "script", f"script/{script}",
+        str(ROOT / ".tooling/foundry/forge"), "script", f"script/{script}:{contract}",
         "--rpc-url", rpc_url, "--broadcast", "-vv",
     ], log_name=log_name)
 
