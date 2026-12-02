@@ -70,7 +70,7 @@ test("the native scrollbar chrome is hidden on every route while scrolling still
     const chrome = await page.evaluate(() => {
       const html = getComputedStyle(document.documentElement);
       const webkitHidden = getComputedStyle(document.documentElement, "::-webkit-scrollbar").width === "0px";
-      return { scrollbarWidth: html.scrollbarWidth, overflowStyle: html.overflowStyle, webkitHidden };
+      return { scrollbarWidth: html.scrollbarWidth, webkitHidden };
     });
     expect(chrome.scrollbarWidth).toBe("none");
     expect(chrome.webkitHidden).toBe(true);
@@ -115,6 +115,45 @@ test("the footer art field and coded ribbon band never overlap", async ({ page }
   expect(zones.ribbons!.bottom).toBeLessThanOrEqual(zones.scene!.top + 1);
   expect(zones.artImage!.top).toBeGreaterThanOrEqual(zones.scene!.top - 1);
   expect(zones.colophon!.top).toBeLessThan(zones.art!.bottom + 1);
+});
+
+test("the navigation drawer opens visibly, locks the page, and fully releases the lock on close", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const menu = page.getByRole("button", { name: "Open navigation menu" });
+  await expect(menu).toBeVisible();
+  await menu.click();
+
+  const drawer = page.getByRole("dialog", { name: "Navigation" });
+  await expect(drawer).toBeVisible();
+  const backdrop = page.getByRole("button", { name: "Close navigation backdrop" });
+  await expect(backdrop).toBeVisible();
+
+  // The sheet must actually occupy the viewport, not sit behind an invisible backdrop.
+  const sheet = await drawer.evaluate((element) => {
+    const box = element.getBoundingClientRect();
+    const style = getComputedStyle(element);
+    return { width: box.width, height: box.height, top: box.top, left: box.left, display: style.display, visibility: style.visibility, opacity: style.opacity, zIndex: style.zIndex };
+  });
+  expect(sheet.width).toBeGreaterThan(100);
+  expect(sheet.height).toBeGreaterThan(100);
+  expect(sheet.display).not.toBe("none");
+  expect(sheet.visibility).toBe("visible");
+  expect(Number(sheet.opacity)).toBeGreaterThan(0.5);
+  expect(Number(sheet.zIndex)).toBeGreaterThan(50);
+  expect(sheet.left).toBeLessThan(390);
+  expect(sheet.top).toBeLessThan(844);
+
+  // While open the page is intentionally locked.
+  expect(await page.evaluate(() => document.body.style.overflow)).toBe("hidden");
+
+  // Closing restores scrolling in the same session, with no reload required.
+  await page.getByRole("button", { name: "Close", exact: true }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  expect(await page.evaluate(() => document.body.style.overflow)).not.toBe("hidden");
+  await page.mouse.wheel(0, 600);
+  await page.waitForTimeout(150);
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
 });
 
 test("reduced motion keeps coded ribbons static and controls retain touch size", async ({ page }) => {
