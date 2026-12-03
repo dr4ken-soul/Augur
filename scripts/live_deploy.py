@@ -18,13 +18,14 @@ DEPLOYMENTS = ROOT / "deployments"
 
 
 def read_env():
-    values = dict(os.environ)
+    runner_values = dict(os.environ)
+    values = {}
     for raw in (ROOT / ".env").read_text().splitlines():
         line = raw.strip()
         if line and not line.startswith("#") and "=" in line:
             key, value = line.split("=", 1)
-            if value or not values.get(key):
-                values[key] = value
+            values[key] = value
+    values.update(runner_values)
     deployment_files = {
         "base-sepolia.json": {"originAdapter": "ORIGIN_ADAPTER_ADDRESS", "vault": "VAULT_ADDRESS"},
         "lasna.json": {"reactiveMonitor": "REACTIVE_MONITOR_ADDRESS", "model": "MODEL_ADDRESS"},
