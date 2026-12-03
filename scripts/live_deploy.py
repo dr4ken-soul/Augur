@@ -156,14 +156,15 @@ def main():
     else:
         forge("DeployDestination.s.sol", base, "01-destination")
         destination = update_from_deployment(DEPLOYMENTS / "base-sepolia.json")
-        forge("DeployReactive.s.sol", lasna, "02-reactive")
+        forge("RequestReactiveFaucet.s.sol", base, "02-reactive-faucet")
+        forge("DeployReactive.s.sol", lasna, "03-reactive")
         reactive = update_from_deployment(DEPLOYMENTS / "lasna.json")
-        forge("DeployCallback.s.sol", base, "03-callback")
+        forge("DeployCallback.s.sol", base, "04-callback")
         callback = update_from_deployment(DEPLOYMENTS / "base-sepolia-callback.json")
-    forge("ConfigureReactive.s.sol", lasna, "04-configure")
-    forge("FundOperations.s.sol", base, "05-fund-callback")
-    forge("FundOperations.s.sol", lasna, "06-fund-reactive")
-    verification = run(["npm", "run", "verify:deployment"], log_name="07-verification")
+    forge("ConfigureReactive.s.sol", lasna, "05-configure")
+    forge("FundOperations.s.sol", base, "06-fund-callback")
+    forge("FundOperations.s.sol", lasna, "07-fund-reactive")
+    verification = run(["npm", "run", "verify:deployment"], log_name="08-verification")
     if args.phase == "deploy":
         print(json.dumps({"status": "deployed", "destination": destination, "reactive": reactive, "callback": callback}, indent=2))
         return
