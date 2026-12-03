@@ -17,10 +17,10 @@ contract DeployReactive is Script {
         AugurReactiveMonitor monitor = new AugurReactiveMonitor(84532, originAdapter, vault, callbackGas, admin);
         vm.stopBroadcast();
         string memory json = "deployment";
-        vm.serializeAddress(json, "model", address(model));
-        vm.serializeAddress(json, "reactiveMonitor", address(monitor));
-        vm.serializeAddress(json, "originAdapter", originAdapter);
-        vm.serializeAddress(json, "vault", vault);
+        json = vm.serializeAddress(json, "model", address(model));
+        json = vm.serializeAddress(json, "reactiveMonitor", address(monitor));
+        json = vm.serializeAddress(json, "originAdapter", originAdapter);
+        json = vm.serializeAddress(json, "vault", vault);
         vm.writeJson(json, "../deployments/lasna.json");
     }
 }
