@@ -150,9 +150,15 @@ def main():
         "ORIGIN_ADAPTER_ADDRESS", "REACTIVE_MONITOR_ADDRESS", "CALLBACK_ADAPTER_ADDRESS", "VAULT_ADDRESS", "MODEL_ADDRESS",
     ])
     if configured:
-        destination = json.loads((DEPLOYMENTS / "base-sepolia.json").read_text())
-        reactive = json.loads((DEPLOYMENTS / "lasna.json").read_text())
-        callback = json.loads((DEPLOYMENTS / "base-sepolia-callback.json").read_text())
+        destination = {
+            "originAdapter": env["ORIGIN_ADAPTER_ADDRESS"],
+            "vault": env["VAULT_ADDRESS"],
+        }
+        reactive = {
+            "reactiveMonitor": env["REACTIVE_MONITOR_ADDRESS"],
+            "model": env["MODEL_ADDRESS"],
+        }
+        callback = {"callbackAdapter": env["CALLBACK_ADAPTER_ADDRESS"]}
     else:
         forge("DeployDestination.s.sol", base, "01-destination")
         destination = update_from_deployment(DEPLOYMENTS / "base-sepolia.json")
