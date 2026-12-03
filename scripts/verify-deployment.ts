@@ -1,9 +1,9 @@
 import { existsSync } from "node:fs";
 import { createPublicClient, http } from "viem";
-import { baseSepolia, publicConfig, reactiveLasna } from "../lib/chain";
 import { feedAbi, modelAbi } from "../lib/abi";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
+const { baseSepolia, publicConfig, reactiveLasna } = await import("../lib/chain");
 const paymentAbi = [
   { type: "function", name: "debt", stateMutability: "view", inputs: [{ type: "address" }], outputs: [{ type: "uint256" }] },
   { type: "function", name: "reserves", stateMutability: "view", inputs: [{ type: "address" }], outputs: [{ type: "uint256" }] },
