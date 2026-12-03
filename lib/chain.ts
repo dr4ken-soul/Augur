@@ -24,11 +24,11 @@ export const publicConfig = {
   reactiveRpc: process.env.NEXT_PUBLIC_REACTIVE_RPC_URL ?? "https://lasna-rpc.rnk.dev/",
   feedProxy: configuredAddress(process.env.NEXT_PUBLIC_FEED_PROXY_ADDRESS),
   sequencerFeed: configuredAddress(process.env.NEXT_PUBLIC_SEQUENCER_FEED_ADDRESS),
-  originAdapter: configuredAddress(process.env.NEXT_PUBLIC_ORIGIN_ADAPTER_ADDRESS ?? process.env.ORIGIN_ADAPTER_ADDRESS),
-  reactiveMonitor: configuredAddress(process.env.NEXT_PUBLIC_REACTIVE_MONITOR_ADDRESS ?? process.env.REACTIVE_MONITOR_ADDRESS),
-  callbackAdapter: configuredAddress(process.env.NEXT_PUBLIC_CALLBACK_ADAPTER_ADDRESS ?? process.env.CALLBACK_ADAPTER_ADDRESS),
-  vault: configuredAddress(process.env.NEXT_PUBLIC_VAULT_ADDRESS ?? process.env.VAULT_ADDRESS),
-  model: configuredAddress(process.env.NEXT_PUBLIC_MODEL_ADDRESS ?? process.env.MODEL_ADDRESS),
+  originAdapter: configuredAddress(process.env.NEXT_PUBLIC_ORIGIN_ADAPTER_ADDRESS || process.env.ORIGIN_ADAPTER_ADDRESS),
+  reactiveMonitor: configuredAddress(process.env.NEXT_PUBLIC_REACTIVE_MONITOR_ADDRESS || process.env.REACTIVE_MONITOR_ADDRESS),
+  callbackAdapter: configuredAddress(process.env.NEXT_PUBLIC_CALLBACK_ADAPTER_ADDRESS || process.env.CALLBACK_ADAPTER_ADDRESS),
+  vault: configuredAddress(process.env.NEXT_PUBLIC_VAULT_ADDRESS || process.env.VAULT_ADDRESS),
+  model: configuredAddress(process.env.NEXT_PUBLIC_MODEL_ADDRESS || process.env.MODEL_ADDRESS),
   walletConnectProjectId: process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID,
 };
 
