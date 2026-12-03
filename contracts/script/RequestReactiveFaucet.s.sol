@@ -14,7 +14,7 @@ contract RequestReactiveFaucet is Script {
         address faucet = 0x2afaFD298b23b62760711756088F75B7409f5967;
 
         vm.startBroadcast(key);
-        ReactiveFaucet(faucet).request{value: 0.1 ether}(recipient);
+        ReactiveFaucet(faucet).request{value: 0.01 ether}(recipient);
         vm.stopBroadcast();
     }
 }
