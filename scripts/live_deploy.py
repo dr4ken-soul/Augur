@@ -75,12 +75,12 @@ def rpc(url, method, params=None):
     return result["result"]
 
 
-def run(command, env=None, log_name=None):
+def run(command, env=None, log_name=None, cwd=ROOT):
     environment = os.environ.copy()
     environment.update(read_env())
     if env:
         environment.update(env)
-    output = subprocess.run(command, cwd=ROOT, env=environment, capture_output=True, text=True)
+    output = subprocess.run(command, cwd=cwd, env=environment, capture_output=True, text=True)
     if log_name:
         log_dir = DEPLOYMENTS / "logs"
         log_dir.mkdir(parents=True, exist_ok=True)
@@ -97,7 +97,7 @@ def forge(script, rpc_url, log_name):
     return run([
         str(ROOT / ".tooling/foundry/forge"), "script", f"script/{script}:{contract}",
         "--rpc-url", rpc_url, "--broadcast", "-vv",
-    ], log_name=log_name)
+    ], log_name=log_name, cwd=CONTRACTS)
 
 
 def update_from_deployment(path):
