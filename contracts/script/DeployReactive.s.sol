@@ -21,6 +21,6 @@ contract DeployReactive is Script {
         vm.serializeAddress(json, "reactiveMonitor", address(monitor));
         vm.serializeAddress(json, "originAdapter", originAdapter);
         vm.serializeAddress(json, "vault", vault);
-        vm.writeJson(json, "deployments/lasna.json");
+        vm.writeJson(json, "../deployments/lasna.json");
     }
 }

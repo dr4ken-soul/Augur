@@ -29,6 +29,6 @@ contract DeployDestination is Script {
         vm.serializeAddress(json, "feedProxy", feed);
         vm.serializeAddress(json, "sequencerFeed", sequencer);
         vm.serializeBool(json, "allowMissingSequencer", allowMissing);
-        vm.writeJson(json, "deployments/base-sepolia.json");
+        vm.writeJson(json, "../deployments/base-sepolia.json");
     }
 }

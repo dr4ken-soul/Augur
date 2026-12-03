@@ -25,6 +25,6 @@ contract DeployCallback is Script {
         vm.serializeAddress(json, "reactiveMonitor", monitor);
         vm.serializeAddress(json, "vault", vaultAddress);
         vm.serializeAddress(json, "callbackProxy", proxy);
-        vm.writeJson(json, "deployments/base-sepolia-callback.json");
+        vm.writeJson(json, "../deployments/base-sepolia-callback.json");
     }
 }
