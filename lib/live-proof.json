@@ -1,0 +1,23 @@
+{
+  "status": "verified",
+  "startedAt": "2026-12-03T01:53:32.506691+00:00",
+  "finishedAt": "2026-12-03T01:54:12.750361+00:00",
+  "pause": {
+    "requestId": "0xb2e4bacdc8bd85fc8f3297c9b57fc625feecdba5bdd51b3e199d3b99dbe60d26",
+    "status": "pause_confirmed",
+    "destinationTxHash": "0x86dd62b9fab94aec963951ef284ceb1ebfbf0bca1f3b21f949c6f95f5ede9c82",
+    "destinationBlockNumber": "66704805"
+  },
+  "resume": {
+    "status": "monitoring",
+    "recoveryTxHash": "0xc0c0e820a01c82877cd171606c68712892673af2c548e402dff27188eac26c83",
+    "recoveryBlockNumber": "66704870"
+  },
+  "contracts": {
+    "originAdapter": "0x761ef298e8132f09529F9D61Bf079FeaFf5b176F",
+    "vault": "0xb2270794F8Dda2d85F3346B6a39be647Dc78dF63",
+    "reactiveMonitor": "0xA049e9abc0357333E26D56B4aB5992E053696d7B",
+    "model": "0x62Ae6943a42353E0aa20C5CeC025374EFa46eA79",
+    "callbackAdapter": "0xC8cCB128d9DCEe341d5c6f92ce36612121e55CDc"
+  }
+}

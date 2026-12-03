@@ -4,6 +4,7 @@ import { baseSepolia, publicConfig } from "@/lib/chain";
 import { feedAbi } from "@/lib/abi";
 import { DEFAULT_PROTOCOL_ID, SEQUENCER_GRACE_PERIOD_SECONDS } from "@/lib/constants";
 import { getEvidenceRepository } from "@/lib/evidence/repository";
+import { liveProofSummary, verifiedLiveProof } from "@/lib/live-proof";
 import type { Observation } from "@/lib/evidence/types";
 import modelArtifact from "@/model/artifacts/model-v1.json";
 
@@ -112,6 +113,7 @@ export async function GET() {
     },
     diagnostics,
     indexerHealth,
-    liveProof: "unverified until funded origin, Reactive and destination transactions are observed",
+    liveProof: liveProofSummary(),
+    proof: verifiedLiveProof,
   });
 }

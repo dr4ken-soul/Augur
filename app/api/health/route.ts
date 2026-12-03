@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { publicConfig } from "@/lib/chain";
 import { getEvidenceRepository } from "@/lib/evidence/repository";
+import { liveProofSummary, verifiedLiveProof } from "@/lib/live-proof";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -23,6 +24,7 @@ export async function GET() {
       sequencerFeed: Boolean(publicConfig.sequencerFeed),
       persistentStore: Boolean(process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN),
     },
-    liveProof: "unverified until funded origin, Reactive and destination transactions are observed",
+    liveProof: liveProofSummary(),
+    proof: verifiedLiveProof,
   });
 }
