@@ -24,11 +24,11 @@ contract DeployDestination is Script {
         AugurVault vault = new AugurVault(admin, fallbackOperator);
         vm.stopBroadcast();
         string memory json = "deployment";
-        json = vm.serializeAddress(json, "originAdapter", address(origin));
-        json = vm.serializeAddress(json, "vault", address(vault));
-        json = vm.serializeAddress(json, "feedProxy", feed);
-        json = vm.serializeAddress(json, "sequencerFeed", sequencer);
-        json = vm.serializeBool(json, "allowMissingSequencer", allowMissing);
+        json = vm.serializeAddress("deployment", "originAdapter", address(origin));
+        json = vm.serializeAddress("deployment", "vault", address(vault));
+        json = vm.serializeAddress("deployment", "feedProxy", feed);
+        json = vm.serializeAddress("deployment", "sequencerFeed", sequencer);
+        json = vm.serializeBool("deployment", "allowMissingSequencer", allowMissing);
         vm.writeJson(json, "../deployments/base-sepolia.json");
     }
 }

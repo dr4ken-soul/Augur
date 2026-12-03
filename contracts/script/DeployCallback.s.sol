@@ -21,10 +21,10 @@ contract DeployCallback is Script {
         AugurVault(payable(vaultAddress)).grantRole(keccak256("ADAPTER_ROLE"), address(callback));
         vm.stopBroadcast();
         string memory json = "deployment";
-        json = vm.serializeAddress(json, "callbackAdapter", address(callback));
-        json = vm.serializeAddress(json, "reactiveMonitor", monitor);
-        json = vm.serializeAddress(json, "vault", vaultAddress);
-        json = vm.serializeAddress(json, "callbackProxy", proxy);
+        json = vm.serializeAddress("deployment", "callbackAdapter", address(callback));
+        json = vm.serializeAddress("deployment", "reactiveMonitor", monitor);
+        json = vm.serializeAddress("deployment", "vault", vaultAddress);
+        json = vm.serializeAddress("deployment", "callbackProxy", proxy);
         vm.writeJson(json, "../deployments/base-sepolia-callback.json");
     }
 }
