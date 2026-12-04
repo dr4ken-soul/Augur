@@ -1,0 +1,10 @@
+{
+  "originAdapter": "0x761ef298e8132f09529F9D61Bf079FeaFf5b176F",
+  "vault": "0xb2270794F8Dda2d85F3346B6a39be647Dc78dF63",
+  "callbackAdapter": "0xC8cCB128d9DCEe341d5c6f92ce36612121e55CDc",
+  "callbackProxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+  "feedProxy": "0x4aDC67696bA383F43DD60A9e78F2C97Fbbfc7cb1",
+  "sequencerFeed": "0x0000000000000000000000000000000000000000",
+  "sequencerFeedNote": "Chainlink publishes no Base Sepolia L2 sequencer uptime feed; Base mainnet 0xBCF85224fc0756B9Fa45aA7892530B47e10b6433 is documented. Testnet deployment uses the disclosed missing-sequencer opt-in.",
+  "allowMissingSequencer": true
+}
