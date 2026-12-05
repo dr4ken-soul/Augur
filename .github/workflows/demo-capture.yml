@@ -1,0 +1,71 @@
+name: demo capture
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      DEPLOYER_PRIVATE_KEY: ${{ secrets.DEPLOYER_PRIVATE_KEY }}
+      ORIGIN_RPC_URL: ${{ vars.ORIGIN_RPC_URL || 'https://base-sepolia-rpc.publicnode.com' }}
+      DESTINATION_RPC_URL: ${{ vars.DESTINATION_RPC_URL || 'https://base-sepolia-rpc.publicnode.com' }}
+      REACTIVE_RPC_URL: ${{ vars.REACTIVE_RPC_URL || 'https://lasna-rpc.rnk.dev/' }}
+      ORIGIN_ADAPTER_ADDRESS: ${{ vars.ORIGIN_ADAPTER_ADDRESS }}
+      REACTIVE_MONITOR_ADDRESS: ${{ vars.REACTIVE_MONITOR_ADDRESS }}
+      CALLBACK_ADAPTER_ADDRESS: ${{ vars.CALLBACK_ADAPTER_ADDRESS }}
+      VAULT_ADDRESS: ${{ vars.VAULT_ADDRESS }}
+      MODEL_ADDRESS: ${{ vars.MODEL_ADDRESS }}
+      NEXT_PUBLIC_ORIGIN_ADAPTER_ADDRESS: ${{ vars.ORIGIN_ADAPTER_ADDRESS }}
+      NEXT_PUBLIC_REACTIVE_MONITOR_ADDRESS: ${{ vars.REACTIVE_MONITOR_ADDRESS }}
+      NEXT_PUBLIC_CALLBACK_ADAPTER_ADDRESS: ${{ vars.CALLBACK_ADAPTER_ADDRESS }}
+      NEXT_PUBLIC_VAULT_ADDRESS: ${{ vars.VAULT_ADDRESS }}
+      NEXT_PUBLIC_MODEL_ADDRESS: ${{ vars.MODEL_ADDRESS }}
+      NEXT_PUBLIC_FEED_PROXY_ADDRESS: 0x4aDC67696bA383F43DD60A9e78F2C97Fbbfc7cb1
+      NEXT_PUBLIC_CHAIN_ID: 84532
+      NEXT_PUBLIC_REACTIVE_CHAIN_ID: 5318007
+      NEXT_PUBLIC_ORIGIN_RPC_URL: ${{ vars.ORIGIN_RPC_URL || 'https://base-sepolia-rpc.publicnode.com' }}
+      NEXT_PUBLIC_DESTINATION_RPC_URL: ${{ vars.DESTINATION_RPC_URL || 'https://base-sepolia-rpc.publicnode.com' }}
+      NEXT_PUBLIC_REACTIVE_RPC_URL: ${{ vars.REACTIVE_RPC_URL || 'https://lasna-rpc.rnk.dev/' }}
+      DATA_STORE_PATH: .augur-data/events.json
+      CONFIRMATIONS: 12
+      INDEX_START_BLOCK: 66704000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Install chromium
+        run: npx playwright install --with-deps chromium
+      - name: Index real chain evidence
+        run: |
+          npx tsx scripts/reconcile.ts | tee reconcile.json
+          ls -la .augur-data/ || true
+      - name: Build and start the production app
+        run: |
+          npm run build
+          npm run start > server.log 2>&1 &
+          for i in $(seq 1 40); do
+            if curl -sf http://127.0.0.1:3000/api/health > /dev/null; then echo "server up"; break; fi
+            sleep 3
+          done
+          curl -s http://127.0.0.1:3000/api/health | head -c 600; echo
+      - name: Capture the real product
+        env:
+          APP_URL: http://127.0.0.1:3000
+          LIVE_URL: https://augur-ochre.vercel.app
+          CAPTURE_DIR: captures
+        run: node demo/capture.mjs
+      - name: Upload captures
+        uses: actions/upload-artifact@v4
+        with:
+          name: augur-demo-captures
+          path: captures/
+          retention-days: 14
