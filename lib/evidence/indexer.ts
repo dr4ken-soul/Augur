@@ -72,7 +72,18 @@ export async function reconcileOnce(
         state.cursors[`health:${target.key}`] = JSON.stringify({ status: "current", checkedAt: Date.now(), finalized: finalized.toString() });
         continue;
       }
-      const logs = await client.getLogs({ address: target.address, fromBlock, toBlock: finalized });
+      const logs = [];
+      // Public RPC providers cap a single eth_getLogs range (Base Sepolia nodes
+      // commonly cap at 50k blocks), so scan in bounded chunks instead of one
+      // wide request that fails outright.
+      const MAX_RANGE = 20_000n;
+      let cursor = fromBlock;
+      while (cursor <= finalized) {
+        const end = cursor + MAX_RANGE - 1n > finalized ? finalized : cursor + MAX_RANGE - 1n;
+        const chunk = await client.getLogs({ address: target.address, fromBlock: cursor, toBlock: end });
+        logs.push(...chunk);
+        cursor = end + 1n;
+      }
       report.scanned += logs.length;
       const parsed = parseEventLogs({ abi: evidenceAbi, logs, strict: false });
       const blockCache = new Map<string, number>();
